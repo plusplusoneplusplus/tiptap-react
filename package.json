@@ -10,7 +10,8 @@
     "dist"
   ],
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   },
   "license": "MIT",
   "repository": {
@@ -55,12 +56,15 @@
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').copyFileSync('src/styles.css', 'dist/styles.css')\"",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node -e \"require('node:fs').copyFileSync('src/styles.css', 'dist/styles.css')\"",
     "test": "vitest",
     "test:run": "vitest run",
     "prepare": "npm run build",
     "prepack": "npm run build",
-    "check:package": "node scripts/check-package.mjs"
+    "check:package": "node scripts/check-package.mjs",
+    "pack:release": "node scripts/release.mjs pack",
+    "check:consumer": "node scripts/check-consumer.mjs",
+    "test:release": "node --test test/release.test.mjs test/package.test.mjs"
   },
   "peerDependencies": {
     "@plusplusoneplusplus/tiptap-kit": "^0.1.0",
@@ -104,7 +108,8 @@
     }
   },
   "devDependencies": {
-    "@plusplusoneplusplus/tiptap-kit": "git+https://github.com/plusplusoneplusplus/tiptap-kit.git#4c92499989e3a1783cbfcdf6ed6d7b94962aec93",
+    "@plusplusoneplusplus/tiptap-kit": "0.1.0",
+    "esbuild": "0.28.2",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
@@ -131,6 +136,7 @@
     "@types/react-dom": "^18.3.1",
     "highlight.js": "^11.9.0",
     "jsdom": "^27.0.1",
+    "js-yaml": "^4.3.0",
     "katex": "^0.16.22",
     "lowlight": "^3.0.0",
     "react": "^18.3.1",
