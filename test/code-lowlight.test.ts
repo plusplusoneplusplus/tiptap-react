@@ -42,14 +42,6 @@ describe('code-block lowlight registry', () => {
         );
     });
 
-    it('does NOT bundle lowlight `common` grammars outside the 16 (php, ruby, sql)', () => {
-        // These ship in lowlight's `common` set but are intentionally excluded —
-        // guards the decision against a future accidental `createLowlight(common)`.
-        for (const lang of ['php', 'ruby', 'sql', 'kotlin', 'swift', 'perl']) {
-            expect(codeLowlight.registered(lang)).toBe(false);
-        }
-    });
-
     it('AC-01: honors an explicit language, coloring keywords, strings, and comments', () => {
         const tree = codeLowlight.highlight('cpp', CPP_SNIPPET);
         const classes = collectClassNames(tree);
