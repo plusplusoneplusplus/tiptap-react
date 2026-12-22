@@ -68,6 +68,9 @@ and link. Its children are the host's own actions:
 </SelectionToolbar>
 ```
 
+If the editor sits under CSS `zoom`, pass `appendTo` with a positioned element outside
+the zoomed one.
+
 Import `styles.css` and keep the `rich-editor` class on the editor root (the
 default). `.dark` on an ancestor enables dark styles. Toolbar and TOC controls
 also use Tailwind utilities. With Tailwind CSS 3, scan the installed package's
