@@ -48,7 +48,7 @@ can change without remounting. `readOnly` disables editing.
 | Import | Purpose |
 | --- | --- |
 | `/editor` | `RichEditor`, `createRichEditorExtensions`, link helpers |
-| `/toolbar` | Formatting controls, table controls, find/replace, dropdowns |
+| `/toolbar` | Formatting controls, `SelectionToolbar`, table controls, find/replace, dropdowns |
 | `/toc` | `TocPanel` |
 | `/image` | `ResizableImage` |
 | `/code-block` | `CodeBlock`, language list, `codeLowlight` |
@@ -58,6 +58,15 @@ can change without remounting. `readOnly` disables editing.
 
 The editor shell does not render the toolbar or TOC automatically. Compose the
 exported controls around it and pass them the editor instance.
+
+`SelectionToolbar` floats above selected text with bold, italic, strikethrough, code
+and link. Its children are the host's own actions:
+
+```tsx
+<SelectionToolbar editor={editor}>
+  <SelectionToolbarButton label="Ask AI" onSelect={askAboutSelection}>Ask AI</SelectionToolbarButton>
+</SelectionToolbar>
+```
 
 Import `styles.css` and keep the `rich-editor` class on the editor root (the
 default). `.dark` on an ancestor enables dark styles. Toolbar and TOC controls
