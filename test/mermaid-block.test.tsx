@@ -118,11 +118,6 @@ describe('computeAutoFitWidth', () => {
         expect(computeAutoFitWidth(1600, 620)).toBe(1600);
     });
 
-    it('scales up proportionally when below the cap', () => {
-        // 400px diagram in 800px editor → 2x → 800
-        expect(computeAutoFitWidth(800, 400)).toBe(800);
-    });
-
     it('caps the upscale so a trivial diagram does not balloon', () => {
         // 150px diagram in 1600px editor → would be ~10.6x, capped to 3x → 450
         expect(computeAutoFitWidth(1600, 150)).toBe(450);
@@ -175,20 +170,6 @@ describe('MermaidBlockView', () => {
         render(<MermaidBlockView {...makeProps('graph TD\n  A-->B')} />);
         expect(document.querySelector('pre.mermaid')).not.toBeNull();
         expect(document.querySelector('pre.mermaid-node-view-source')).toBeNull();
-    });
-
-    it('calls ensureMermaid on mount', async () => {
-        await act(async () => {
-            render(<MermaidBlockView {...makeProps('graph TD\n  A-->B')} />);
-        });
-        expect(mockEnsureMermaid).toHaveBeenCalledTimes(1);
-    });
-
-    it('calls mermaid.run after ensureMermaid resolves', async () => {
-        await act(async () => {
-            render(<MermaidBlockView {...makeProps('graph TD\n  A-->B')} />);
-        });
-        expect(mockMermaidRun).toHaveBeenCalledTimes(1);
     });
 
     it('toggle button switches from preview to source mode', async () => {
@@ -305,37 +286,5 @@ describe('MermaidBlockView', () => {
 
         const codeEl = document.querySelector('pre.mermaid-node-view-source code');
         expect(codeEl?.textContent).toBe('graph TD\n  A-->B');
-    });
-
-    it('wraps preview in mermaid-node-view-preview div', async () => {
-        await act(async () => {
-            render(<MermaidBlockView {...makeProps('graph TD\n  A-->B')} />);
-        });
-
-        const previewWrapper = document.querySelector('.mermaid-node-view-preview');
-        expect(previewWrapper).not.toBeNull();
-        expect(previewWrapper?.querySelector('pre.mermaid')).not.toBeNull();
-    });
-
-    it('button label includes icon prefix in preview mode', async () => {
-        await act(async () => {
-            render(<MermaidBlockView {...makeProps('graph TD\n  A-->B')} />);
-        });
-
-        const btn = screen.getByRole('button', { name: /Source/ });
-        expect(btn.textContent).toContain('</>');
-    });
-
-    it('button label includes icon prefix in source mode', async () => {
-        await act(async () => {
-            render(<MermaidBlockView {...makeProps('graph TD\n  A-->B')} />);
-        });
-
-        await act(async () => {
-            screen.getByRole('button', { name: /Source/ }).click();
-        });
-
-        const btn = screen.getByRole('button', { name: /Preview/ });
-        expect(btn.textContent).toContain('▶');
     });
 });

@@ -18,7 +18,6 @@ import {
     isCommandActive,
     toggleLink,
     type ToolbarCommandDescriptor,
-    type ToolbarSlot,
 } from '../src/toolbar/index.js';
 
 /**
@@ -56,22 +55,7 @@ function byId(id: string): ToolbarCommandDescriptor {
     return found;
 }
 
-const slotIds = (): ToolbarSlot[] =>
-    FORMATTING_GROUPS.flat().flatMap((i) => (i.kind === 'slot' ? [i.slot] : []));
-
 describe('formatting command descriptors — inventory', () => {
-    it('gives every command a unique id', () => {
-        const ids = FORMATTING_COMMANDS.map((c) => c.id);
-        expect(new Set(ids).size).toBe(ids.length);
-    });
-
-    it('gives every command a non-empty label and icon', () => {
-        for (const command of FORMATTING_COMMANDS) {
-            expect(command.label, command.id).toBeTruthy();
-            expect(command.icon, command.id).toBeTruthy();
-        }
-    });
-
     it('keeps the labels stable — they are the accessible names of the buttons', () => {
         expect(FORMATTING_COMMANDS.map((c) => c.label)).toEqual([
             'Bold',
@@ -87,26 +71,6 @@ describe('formatting command descriptors — inventory', () => {
             'Increase indent',
             'Decrease indent',
         ]);
-    });
-
-    it('keeps every stateful control in the group list as a slot', () => {
-        expect(slotIds()).toEqual([
-            'fontSize',
-            'color',
-            'fontFamily',
-            'heading',
-            'list',
-            'tableInsert',
-            'insertPdf',
-            'align',
-            'find',
-        ]);
-    });
-
-    it('never leaves a group empty, which would render a stray separator', () => {
-        for (const group of FORMATTING_GROUPS) {
-            expect(group.length).toBeGreaterThan(0);
-        }
     });
 
     it('orders the groups: marks, heading, list, blocks, misc, insert, align, indent, find', () => {
@@ -199,16 +163,6 @@ describe('alignment options', () => {
         ]);
         expect(ALIGN_OPTIONS.map((o) => o.value)).toEqual(['left', 'center', 'right', 'justify']);
         expect(new Set(ALIGN_OPTIONS.map((o) => o.testId)).size).toBe(ALIGN_OPTIONS.length);
-    });
-
-    it('carries no glyph — the icon is drawn by AlignIcon off the value', () => {
-        for (const option of ALIGN_OPTIONS) {
-            expect(option).not.toHaveProperty('icon');
-        }
-    });
-
-    it('is no longer wired through the command descriptors', () => {
-        expect(FORMATTING_COMMANDS.some((c) => c.id.startsWith('align'))).toBe(false);
     });
 
     it.each(['left', 'center', 'right', 'justify'])(

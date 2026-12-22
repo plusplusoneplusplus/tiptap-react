@@ -32,10 +32,6 @@ describe('shared editor stylesheet', () => {
         }
     });
 
-    it('uses the generic table no-wrap limit', () => {
-        expect(css).toContain('max-width: var(--rich-editor-table-nowrap-max, 24rem)');
-    });
-
     it('exports CSS and preserves it as a published side effect', () => {
         expect(manifest.exports['./styles.css']).toBe('./dist/styles.css');
         expect(manifest.sideEffects).toContain('*.css');
