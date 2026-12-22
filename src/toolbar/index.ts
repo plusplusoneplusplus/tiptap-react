@@ -4,6 +4,7 @@ export * from './FindReplacePanel.js';
 export * from './FontFamilyDropdown.js';
 export * from './FontSizeDropdown.js';
 export * from './FormattingToolbar.js';
+export * from './SelectionToolbar.js';
 export * from './TableToolbarControls.js';
 export * from './ToolbarDropdown.js';
 export * from './ToolbarIcon.js';

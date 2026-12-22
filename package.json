@@ -1,6 +1,6 @@
 {
   "name": "@plusplusoneplusplus/tiptap-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React editor shell, formatting toolbar, TOC panel, resizable image, code block language picker and math/mermaid node views for Tiptap, built on @plusplusoneplusplus/tiptap-kit",
   "type": "module",
   "sideEffects": [
