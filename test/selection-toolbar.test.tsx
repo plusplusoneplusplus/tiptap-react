@@ -118,6 +118,12 @@ describe('SelectionToolbar', () => {
         await waitFor(() => expect(screen.queryByRole('toolbar')).toBeNull());
     });
 
+    it('is placed in the element the host names', async () => {
+        const host = document.body.appendChild(document.createElement('div'));
+        render(<SelectionToolbar editor={editor} appendTo={() => host} />);
+        expect(host).toContainElement(await select(1, 6));
+    });
+
     it('renders host actions after the formatting buttons', async () => {
         const onAsk = vi.fn();
         render(

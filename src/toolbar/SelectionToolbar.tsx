@@ -46,6 +46,12 @@ export interface SelectionToolbarProps {
     commands?: readonly ToolbarCommandDescriptor[];
     /** Host actions, such as "Ask AI" or "Comment", shown after the formatting buttons. */
     children?: ReactNode;
+    /**
+     * Element to place the toolbar in; by default the editor's parent. It needs
+     * to be the toolbar's positioning container. If the editor sits under CSS
+     * `zoom`, use an element outside the zoomed one: positions come out wrong inside it.
+     */
+    appendTo?: BubbleMenuProps['appendTo'];
     className?: string;
 }
 
@@ -54,6 +60,7 @@ export function SelectionToolbar({
     editor,
     commands = SELECTION_TOOLBAR_COMMANDS,
     children,
+    appendTo,
     className,
 }: SelectionToolbarProps) {
     useEditorTransactionTick(editor);
@@ -133,6 +140,7 @@ export function SelectionToolbar({
             pluginKey={PLUGIN_KEY}
             shouldShow={shouldShow}
             options={POSITION}
+            appendTo={appendTo}
             role="toolbar"
             aria-label="Format selection"
             data-testid="selection-toolbar"
